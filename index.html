@@ -3,163 +3,477 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Тест GitHub Pages</title>
+  <meta name="theme-color" content="#101010" />
+  <title>Калькулятор</title>
 
   <style>
     * {
       box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
       margin: 0;
       min-height: 100vh;
       font-family: Arial, sans-serif;
-      background: linear-gradient(135deg, #151515, #2b2b2b, #111111);
+      background:
+        radial-gradient(circle at top left, rgba(0, 255, 153, 0.18), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(255, 140, 0, 0.14), transparent 40%),
+        linear-gradient(135deg, #111, #1f1f1f, #080808);
       color: white;
       display: flex;
-      align-items: center;
       justify-content: center;
-      padding: 20px;
+      align-items: center;
+      padding: 18px;
     }
 
-    .page {
+    .app {
       width: 100%;
-      max-width: 900px;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 28px;
-      padding: 40px;
-      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.45);
-      backdrop-filter: blur(12px);
+      max-width: 430px;
+      background: rgba(255, 255, 255, 0.075);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 30px;
+      padding: 22px;
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(14px);
+    }
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .title {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.1;
     }
 
     .badge {
-      display: inline-block;
-      padding: 8px 14px;
+      padding: 7px 10px;
       border-radius: 999px;
-      background: rgba(0, 255, 140, 0.14);
+      background: rgba(0, 255, 153, 0.13);
       color: #00ff99;
-      font-size: 14px;
-      margin-bottom: 20px;
+      font-size: 12px;
+      white-space: nowrap;
     }
 
-    h1 {
-      margin: 0 0 15px;
-      font-size: clamp(34px, 6vw, 64px);
-      line-height: 1.05;
+    .screen {
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 22px;
+      padding: 16px;
+      margin-bottom: 16px;
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
     }
 
-    p {
-      margin: 0 0 25px;
-      color: #d0d0d0;
+    .expression {
+      min-height: 28px;
+      color: #a9a9a9;
       font-size: 18px;
-      line-height: 1.6;
+      text-align: right;
+      word-break: break-all;
     }
 
-    .cards {
+    .result {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: #00ff99;
+      font-size: clamp(34px, 11vw, 54px);
+      font-weight: 700;
+      text-align: right;
+      padding: 0;
+    }
+
+    .buttons {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-      margin: 30px 0;
-    }
-
-    .card {
-      background: rgba(0, 0, 0, 0.25);
-      border-radius: 18px;
-      padding: 20px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .card h2 {
-      margin: 0 0 10px;
-      font-size: 20px;
-    }
-
-    .card span {
-      color: #bdbdbd;
-      font-size: 15px;
-      line-height: 1.5;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
     }
 
     button {
       border: none;
-      border-radius: 16px;
-      padding: 15px 22px;
-      background: #00cc77;
-      color: #06150e;
-      font-size: 16px;
+      min-height: 64px;
+      border-radius: 19px;
+      background: rgba(255, 255, 255, 0.11);
+      color: white;
+      font-size: 22px;
       font-weight: 700;
       cursor: pointer;
-      transition: 0.2s;
+      transition: 0.16s ease;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    button:active {
+      transform: scale(0.96);
     }
 
     button:hover {
-      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .action {
+      color: #ffcc66;
+    }
+
+    .operator {
+      background: rgba(255, 149, 0, 0.9);
+      color: #1b1000;
+    }
+
+    .operator:hover {
+      background: #ffad33;
+    }
+
+    .equal {
+      background: #00d47e;
+      color: #06150e;
+      grid-column: span 2;
+    }
+
+    .equal:hover {
       background: #00ff99;
-      box-shadow: 0 10px 30px rgba(0, 255, 153, 0.25);
     }
 
-    .status {
-      margin-top: 22px;
-      padding: 15px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.08);
-      color: #eeeeee;
+    .zero {
+      grid-column: span 2;
     }
 
-    footer {
-      margin-top: 35px;
+    .panel {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .small-btn {
+      min-height: 48px;
+      font-size: 14px;
+      border-radius: 15px;
+      font-weight: 700;
+    }
+
+    .download {
+      background: rgba(0, 132, 255, 0.75);
+    }
+
+    .clear-history {
+      background: rgba(220, 50, 50, 0.75);
+    }
+
+    .history {
+      margin-top: 16px;
+      background: rgba(0, 0, 0, 0.33);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 14px;
+      max-height: 180px;
+      overflow-y: auto;
+    }
+
+    .history-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      color: #d7d7d7;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 15px;
+      color: #f1f1f1;
+    }
+
+    .history-item {
+      padding: 10px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.07);
+      word-break: break-all;
+    }
+
+    .empty {
       color: #8f8f8f;
       font-size: 14px;
+    }
+
+    .hint {
+      margin-top: 14px;
+      color: #9d9d9d;
+      font-size: 12px;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    @media (max-width: 380px) {
+      .app {
+        padding: 16px;
+        border-radius: 24px;
+      }
+
+      button {
+        min-height: 58px;
+        font-size: 20px;
+        border-radius: 16px;
+      }
     }
   </style>
 </head>
 <body>
-  <main class="page">
-    <div class="badge">GitHub Pages Test</div>
-
-    <h1>Сайт работает</h1>
-
-    <p>
-      Это простой одностраничный сайт для проверки GitHub Pages.
-      Если ты видишь эту страницу по ссылке вида <b>username.github.io</b>, значит хостинг настроен правильно.
-    </p>
-
-    <section class="cards">
-      <div class="card">
-        <h2>HTML</h2>
-        <span>Разметка страницы загружена корректно.</span>
-      </div>
-
-      <div class="card">
-        <h2>CSS</h2>
-        <span>Стили подключены прямо внутри файла.</span>
-      </div>
-
-      <div class="card">
-        <h2>JavaScript</h2>
-        <span>Кнопка ниже проверяет работу скрипта.</span>
-      </div>
-    </section>
-
-    <button onclick="checkSite()">Проверить сайт</button>
-
-    <div class="status" id="status">
-      Статус: ожидание проверки.
+  <main class="app">
+    <div class="top">
+      <h1 class="title">Калькулятор</h1>
+      <div class="badge">HTML · CSS · JS</div>
     </div>
 
-    <footer>
-      Файл должен называться <b>index.html</b> и лежать в корне репозитория.
-    </footer>
+    <section class="screen">
+      <div class="expression" id="expression"></div>
+      <input class="result" id="display" value="0" readonly />
+    </section>
+
+    <section class="buttons">
+      <button class="action" onclick="clearDisplay()">C</button>
+      <button class="action" onclick="deleteLast()">⌫</button>
+      <button class="action" onclick="appendValue('%')">%</button>
+      <button class="operator" onclick="appendValue('/')">÷</button>
+
+      <button onclick="appendValue('7')">7</button>
+      <button onclick="appendValue('8')">8</button>
+      <button onclick="appendValue('9')">9</button>
+      <button class="operator" onclick="appendValue('*')">×</button>
+
+      <button onclick="appendValue('4')">4</button>
+      <button onclick="appendValue('5')">5</button>
+      <button onclick="appendValue('6')">6</button>
+      <button class="operator" onclick="appendValue('-')">−</button>
+
+      <button onclick="appendValue('1')">1</button>
+      <button onclick="appendValue('2')">2</button>
+      <button onclick="appendValue('3')">3</button>
+      <button class="operator" onclick="appendValue('+')">+</button>
+
+      <button class="zero" onclick="appendValue('0')">0</button>
+      <button onclick="appendValue('.')">.</button>
+      <button class="operator" onclick="appendValue('(')">(</button>
+      <button class="operator" onclick="appendValue(')')">)</button>
+
+      <button class="equal" onclick="calculate()">=</button>
+      <button onclick="appendValue('**')">xʸ</button>
+      <button onclick="copyResult()">⧉</button>
+    </section>
+
+    <section class="panel">
+      <button class="small-btn download" onclick="downloadHistory()">Скачать TXT</button>
+      <button class="small-btn clear-history" onclick="clearHistory()">Очистить историю</button>
+    </section>
+
+    <section class="history">
+      <div class="history-title">
+        <span>История расчётов</span>
+        <span id="counter">0</span>
+      </div>
+      <div class="history-list" id="historyList"></div>
+    </section>
+
+    <div class="hint">
+      История сохраняется в браузере. Если закрыть страницу, расчёты не пропадут.
+    </div>
   </main>
 
   <script>
-    function checkSite() {
-      const status = document.getElementById('status');
-      const date = new Date().toLocaleString('ru-RU');
+    const display = document.getElementById('display');
+    const expressionBlock = document.getElementById('expression');
+    const historyList = document.getElementById('historyList');
+    const counter = document.getElementById('counter');
 
-      status.innerHTML = 'Статус: <b>всё работает</b>. JavaScript запущен. Время проверки: ' + date;
+    const STORAGE_KEY = 'custom_calculator_history_v1';
+
+    let currentExpression = '';
+    let history = loadHistory();
+
+    renderHistory();
+
+    function appendValue(value) {
+      if (display.value === 'Ошибка') {
+        currentExpression = '';
+      }
+
+      currentExpression += value;
+      updateDisplay(currentExpression);
     }
+
+    function clearDisplay() {
+      currentExpression = '';
+      expressionBlock.textContent = '';
+      display.value = '0';
+    }
+
+    function deleteLast() {
+      currentExpression = currentExpression.slice(0, -1);
+      updateDisplay(currentExpression);
+    }
+
+    function updateDisplay(value) {
+      display.value = value || '0';
+    }
+
+    function calculate() {
+      if (!currentExpression.trim()) return;
+
+      try {
+        const expression = currentExpression;
+        const result = safeCalculate(expression);
+        const formattedResult = formatNumber(result);
+        const record = `${expression} = ${formattedResult}`;
+
+        expressionBlock.textContent = expression;
+        display.value = formattedResult;
+        currentExpression = String(formattedResult);
+
+        history.unshift({
+          text: record,
+          date: new Date().toLocaleString('ru-RU')
+        });
+
+        if (history.length > 50) {
+          history = history.slice(0, 50);
+        }
+
+        saveHistory();
+        renderHistory();
+      } catch (error) {
+        display.value = 'Ошибка';
+      }
+    }
+
+    function safeCalculate(expression) {
+      const normalized = expression
+        .replaceAll('×', '*')
+        .replaceAll('÷', '/')
+        .replaceAll(',', '.');
+
+      const allowed = /^[0-9+\-*/%.()\s]+$/;
+
+      if (!allowed.test(normalized)) {
+        throw new Error('Недопустимые символы');
+      }
+
+      const result = Function(`'use strict'; return (${normalized})`)();
+
+      if (!Number.isFinite(result)) {
+        throw new Error('Некорректный результат');
+      }
+
+      return result;
+    }
+
+    function formatNumber(number) {
+      if (Number.isInteger(number)) {
+        return String(number);
+      }
+
+      return String(Number(number.toFixed(10)));
+    }
+
+    function loadHistory() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch (error) {
+        return [];
+      }
+    }
+
+    function saveHistory() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
+    }
+
+    function renderHistory() {
+      counter.textContent = history.length;
+
+      if (history.length === 0) {
+        historyList.innerHTML = '<div class="empty">Пока нет расчётов.</div>';
+        return;
+      }
+
+      historyList.innerHTML = history
+        .map(item => `<div class="history-item"><b>${item.text}</b><br><small>${item.date}</small></div>`)
+        .join('');
+    }
+
+    function clearHistory() {
+      const isConfirmed = confirm('Очистить всю историю расчётов?');
+
+      if (!isConfirmed) return;
+
+      history = [];
+      saveHistory();
+      renderHistory();
+    }
+
+    function downloadHistory() {
+      if (history.length === 0) {
+        alert('История пустая. Сначала сделай расчёт.');
+        return;
+      }
+
+      const lines = history
+        .slice()
+        .reverse()
+        .map(item => `${item.date} — ${item.text}`);
+
+      const text = 'История расчётов\n' + lines.join('\n');
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+
+      link.href = url;
+      link.download = 'calculator-history.txt';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    async function copyResult() {
+      try {
+        await navigator.clipboard.writeText(display.value);
+        expressionBlock.textContent = 'Результат скопирован';
+      } catch (error) {
+        alert('Не получилось скопировать результат');
+      }
+    }
+
+    document.addEventListener('keydown', event => {
+      const key = event.key;
+
+      if (/^[0-9+\-*/%.()]$/.test(key)) {
+        appendValue(key);
+      }
+
+      if (key === 'Enter') {
+        calculate();
+      }
+
+      if (key === 'Backspace') {
+        deleteLast();
+      }
+
+      if (key === 'Escape') {
+        clearDisplay();
+      }
+    });
   </script>
 </body>
 </html>
