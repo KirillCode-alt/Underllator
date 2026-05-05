@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Тест GitHub Pages</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #151515, #2b2b2b, #111111);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 900px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 28px;
+      padding: 40px;
+      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(12px);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(0, 255, 140, 0.14);
+      color: #00ff99;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin: 0 0 15px;
+      font-size: clamp(34px, 6vw, 64px);
+      line-height: 1.05;
+    }
+
+    p {
+      margin: 0 0 25px;
+      color: #d0d0d0;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin: 30px 0;
+    }
+
+    .card {
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: 18px;
+      padding: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 20px;
+    }
+
+    .card span {
+      color: #bdbdbd;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    button {
+      border: none;
+      border-radius: 16px;
+      padding: 15px 22px;
+      background: #00cc77;
+      color: #06150e;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      background: #00ff99;
+      box-shadow: 0 10px 30px rgba(0, 255, 153, 0.25);
+    }
+
+    .status {
+      margin-top: 22px;
+      padding: 15px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #eeeeee;
+    }
+
+    footer {
+      margin-top: 35px;
+      color: #8f8f8f;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="badge">GitHub Pages Test</div>
+
+    <h1>Сайт работает</h1>
+
+    <p>
+      Это простой одностраничный сайт для проверки GitHub Pages.
+      Если ты видишь эту страницу по ссылке вида <b>username.github.io</b>, значит хостинг настроен правильно.
+    </p>
+
+    <section class="cards">
+      <div class="card">
+        <h2>HTML</h2>
+        <span>Разметка страницы загружена корректно.</span>
+      </div>
+
+      <div class="card">
+        <h2>CSS</h2>
+        <span>Стили подключены прямо внутри файла.</span>
+      </div>
+
+      <div class="card">
+        <h2>JavaScript</h2>
+        <span>Кнопка ниже проверяет работу скрипта.</span>
+      </div>
+    </section>
+
+    <button onclick="checkSite()">Проверить сайт</button>
+
+    <div class="status" id="status">
+      Статус: ожидание проверки.
+    </div>
+
+    <footer>
+      Файл должен называться <b>index.html</b> и лежать в корне репозитория.
+    </footer>
+  </main>
+
+  <script>
+    function checkSite() {
+      const status = document.getElementById('status');
+      const date = new Date().toLocaleString('ru-RU');
+
+      status.innerHTML = 'Статус: <b>всё работает</b>. JavaScript запущен. Время проверки: ' + date;
+    }
+  </script>
+</body>
+</html>
